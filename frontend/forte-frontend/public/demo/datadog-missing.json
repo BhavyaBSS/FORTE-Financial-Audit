@@ -1,0 +1,908 @@
+{
+  "jobId": "demo-missing",
+  "sample": true,
+  "sampleNote": "DEV FIXTURE: the real Datadog sample with the 'Retained earnings' line removed and the Z″ withheld, to exercise the missing-fields form. Not a real pipeline result.",
+  "sourceFile": "DEMO 39.pdf",
+  "pagesAvailable": [
+    50,
+    54,
+    56,
+    57,
+    65,
+    66
+  ],
+  "company": {
+    "name": "Datadog, Inc.",
+    "sector": "Tech/SaaS",
+    "industry": "Software & cloud",
+    "sectorConfidence": 0.91,
+    "needsSectorConfirmation": false,
+    "tier": "High",
+    "tierBasis": "revenue $3.43B USD; Low < $70M <= Mid < $750M <= High",
+    "revenueUsd": 3427158000,
+    "currency": "USD",
+    "unit": "thousands",
+    "basis": "consolidated",
+    "fiscalYear": 2025,
+    "priorYear": 2024,
+    "notes": []
+  },
+  "warnings": [],
+  "statements": {
+    "balanceSheet": [
+      {
+        "key": "cash",
+        "label": "Cash and cash equivalents",
+        "current": 401305000,
+        "prior": 1246983000,
+        "older": null,
+        "changePct": -0.6781792534461175,
+        "page": 65,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Cash and cash equivalents"
+      },
+      {
+        "key": "total_current_assets",
+        "label": "Total current assets",
+        "current": 5382280000,
+        "prior": 4911115000,
+        "older": null,
+        "changePct": 0.09593849869123407,
+        "page": 65,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Total current assets"
+      },
+      {
+        "key": "total_assets",
+        "label": "Total assets",
+        "current": 6643844000,
+        "prior": 5785339000,
+        "older": null,
+        "changePct": 0.1483932056531173,
+        "page": 65,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Total assets"
+      },
+      {
+        "key": "total_current_liabilities",
+        "label": "Total current liabilities",
+        "current": 1591401000,
+        "prior": 1862713000,
+        "older": null,
+        "changePct": -0.14565421511526466,
+        "page": 65,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Total current liabilities"
+      },
+      {
+        "key": "total_liabilities",
+        "label": "Total liabilities",
+        "current": 2911638000,
+        "prior": 3070976000,
+        "older": null,
+        "changePct": -0.0518851335861954,
+        "page": 65,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Total liabilities"
+      },
+      {
+        "key": "total_liabilities_and_equity",
+        "label": "Total liabilities and equity",
+        "current": 6643844000,
+        "prior": 5785339000,
+        "older": null,
+        "changePct": 0.1483932056531173,
+        "page": 65,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Total liabilities and equity"
+      },
+      {
+        "key": "total_equity",
+        "label": "Total stockholders' equity",
+        "current": 3732206000,
+        "prior": 2714363000,
+        "older": null,
+        "changePct": 0.37498411229448675,
+        "page": 65,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Total stockholders' equity"
+      }
+    ],
+    "income": [
+      {
+        "key": "revenue",
+        "label": "Revenue",
+        "current": 3427158000,
+        "prior": 2684275000,
+        "older": 2128359000,
+        "changePct": 0.2767536858183308,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Revenue"
+      },
+      {
+        "key": "cogs",
+        "label": "Cost of revenue",
+        "current": 686957000,
+        "prior": 515531000,
+        "older": 409908000,
+        "changePct": 0.33252316543525023,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Cost of revenue"
+      },
+      {
+        "key": "gross_profit",
+        "label": "Gross profit",
+        "current": 2740201000,
+        "prior": 2168744000,
+        "older": 1718451000,
+        "changePct": 0.2634967520371238,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Gross profit"
+      },
+      {
+        "key": "research_development",
+        "label": "Research and development",
+        "current": 1548451000,
+        "prior": 1152703000,
+        "older": 962447000,
+        "changePct": 0.34332174029216544,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Research and development"
+      },
+      {
+        "key": "sales_marketing",
+        "label": "Sales and marketing",
+        "current": 956423000,
+        "prior": 756605000,
+        "older": 609276000,
+        "changePct": 0.26409817540196007,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Sales and marketing"
+      },
+      {
+        "key": "general_admin",
+        "label": "General and administrative",
+        "current": 279700000,
+        "prior": 205152000,
+        "older": 180192000,
+        "changePct": 0.3633793479956325,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "General and administrative"
+      },
+      {
+        "key": "operating_income",
+        "label": "Operating income (loss)",
+        "current": -44373000,
+        "prior": 54284000,
+        "older": -33464000,
+        "changePct": -1.817423181784688,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Operating income (loss)"
+      },
+      {
+        "key": "interest_expense",
+        "label": "Interest expense",
+        "current": 11059000,
+        "prior": 7068000,
+        "older": 6302000,
+        "changePct": 0.5646576117713639,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Interest expense"
+      },
+      {
+        "key": "pretax_income",
+        "label": "Income before income taxes",
+        "current": 127021000,
+        "prior": 203940000,
+        "older": 60235000,
+        "changePct": -0.37716485240757086,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Income before income taxes"
+      },
+      {
+        "key": "net_income",
+        "label": "Net income",
+        "current": 107741000,
+        "prior": 183746000,
+        "older": 48568000,
+        "changePct": -0.4136416575054695,
+        "page": 66,
+        "status": "ok",
+        "origin": "parser_vote",
+        "sourceLabel": "Net income"
+      }
+    ]
+  },
+  "missingFields": [
+    {
+      "field": "retained_earnings",
+      "label": "Retained earnings",
+      "whyNeeded": "Needed for the Altman Z″: X2 = retained earnings / total assets."
+    }
+  ],
+  "checks": {
+    "passed": 16,
+    "total": 16,
+    "items": [
+      {
+        "year": 2025,
+        "name": "assets = liabilities + equity (reported totals)",
+        "passed": true,
+        "detail": "assets 6,643,844,000 vs liabilities+equity 6,643,844,000"
+      },
+      {
+        "year": 2025,
+        "name": "assets = total liabilities + total equity",
+        "passed": true,
+        "detail": "assets 6,643,844,000 vs 6,643,844,000"
+      },
+      {
+        "year": 2025,
+        "name": "current assets <= total assets",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "year": 2025,
+        "name": "revenue - cost of sales = gross profit",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "year": 2025,
+        "name": "revenue is positive",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "year": 2025,
+        "name": "required fields present",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "year": 2024,
+        "name": "assets = liabilities + equity (reported totals)",
+        "passed": true,
+        "detail": "assets 5,785,339,000 vs liabilities+equity 5,785,339,000"
+      },
+      {
+        "year": 2024,
+        "name": "assets = total liabilities + total equity",
+        "passed": true,
+        "detail": "assets 5,785,339,000 vs 5,785,339,000"
+      },
+      {
+        "year": 2024,
+        "name": "current assets <= total assets",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "year": 2024,
+        "name": "revenue - cost of sales = gross profit",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "year": 2024,
+        "name": "revenue is positive",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "year": 2024,
+        "name": "required fields present",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "year": 2023,
+        "name": "revenue - cost of sales = gross profit",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "year": 2023,
+        "name": "revenue is positive",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "year": 2023,
+        "name": "required fields present",
+        "passed": true,
+        "detail": "all present (income statement only)"
+      },
+      {
+        "year": null,
+        "name": "balance sheet and income statement are from the same set of accounts",
+        "passed": true,
+        "detail": "balance sheet: consolidated; income statement: consolidated"
+      }
+    ]
+  },
+  "zscore": {
+    "value": null,
+    "zone": null,
+    "priorValue": null,
+    "priorZone": null,
+    "components": [],
+    "approximations": [],
+    "withheldReason": "Z″ cannot be computed: 'Retained earnings' was not found in the extracted statements.",
+    "notApplicableReason": null
+  },
+  "rag": {
+    "status": "ready",
+    "explained": 6,
+    "total": 6,
+    "movements": [
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "fromYear": 2024,
+        "toYear": 2025,
+        "prior": 2684275000,
+        "current": 3427158000,
+        "delta": 742883000,
+        "changePct": 0.2767536858183308,
+        "swing": null,
+        "status": "verified",
+        "explanation": "Revenue increased by $742.9 million or 28% for the year ended December 31, 2025 compared to the year ended December 31, 2024. Approximately 75% of the increase in revenue was attributable to growth from existing customers, and the remaining 25% was attributable to growth from new customers.",
+        "quotes": [
+          {
+            "text": "Revenue increased by $742.9 million or 28%, for the year ended December 31, 2025 compared to the year ended December 31, 2024.",
+            "page": 56,
+            "section": "Revenue",
+            "role": "cause",
+            "verification": "verified"
+          },
+          {
+            "text": "Approximately 75% of the increase in revenue was attributable to growth from existing customers, and the remaining 25% was attributable to growth from new customers.",
+            "page": 56,
+            "section": "Revenue",
+            "role": "cause",
+            "verification": "verified"
+          }
+        ],
+        "unexplainedPart": null,
+        "viaComponents": false,
+        "flags": []
+      },
+      {
+        "metric": "general_admin",
+        "label": "General and administrative",
+        "fromYear": 2024,
+        "toYear": 2025,
+        "prior": 205152000,
+        "current": 279700000,
+        "delta": 74548000,
+        "changePct": 0.3633793479956325,
+        "swing": null,
+        "status": "verified",
+        "explanation": "General and administrative expense increased by $74.5 million, or 36%, for the year ended December 31, 2025 compared to the year ended December 31, 2024. This increase was primarily due to an increase of $58.2 million in personnel costs and other related costs as a result of increased headcount, and an increase of $10.4 million in legal and other professional services expenses.",
+        "quotes": [
+          {
+            "text": "General and administrative expense increased by $74.5 million, or 36%, for the year ended December 31, 2025 compared to the year ended December 31, 2024.",
+            "page": 57,
+            "section": "General and Administrative",
+            "role": "cause",
+            "verification": "verified"
+          },
+          {
+            "text": "This increase was primarily due to an increase of $58.2 million in personnel costs and other related costs as a result of increased headcount, and an increase of $10.4 million in legal and other professional services expenses.",
+            "page": 57,
+            "section": "General and Administrative",
+            "role": "cause",
+            "verification": "verified"
+          }
+        ],
+        "unexplainedPart": null,
+        "viaComponents": false,
+        "flags": []
+      },
+      {
+        "metric": "research_development",
+        "label": "Research and development",
+        "fromYear": 2024,
+        "toYear": 2025,
+        "prior": 1152703000,
+        "current": 1548451000,
+        "delta": 395748000,
+        "changePct": 0.34332174029216544,
+        "swing": null,
+        "status": "verified",
+        "explanation": "Research and development expense increased by $395.7 million, or 34%, for the year ended December 31, 2025 compared to the year ended December 31, 2024. This increase was primarily due to an increase of $324.4 million in personnel costs including allocated overhead costs for our engineering, product and design teams as a result of increased headcount and an increase of $60.0 million in cloud infrastructure-related investments.",
+        "quotes": [
+          {
+            "text": "Research and development expense increased by $395.7 million, or 34%, for the year ended December 31, 2025 compared to the year ended December 31, 2024.",
+            "page": 56,
+            "section": "Research and Development",
+            "role": "cause",
+            "verification": "verified"
+          },
+          {
+            "text": "This increase was primarily due to an increase of $324.4 million in personnel costs including allocated overhead costs for our engineering, product and design teams as a result of increased headcount and an increase of $60.0 million in cloud infrastructure-related investments.",
+            "page": 56,
+            "section": "Research and Development",
+            "role": "cause",
+            "verification": "verified"
+          }
+        ],
+        "unexplainedPart": null,
+        "viaComponents": false,
+        "flags": []
+      },
+      {
+        "metric": "cogs",
+        "label": "Cost of revenue",
+        "fromYear": 2024,
+        "toYear": 2025,
+        "prior": 515531000,
+        "current": 686957000,
+        "delta": 171426000,
+        "changePct": 0.33252316543525023,
+        "swing": null,
+        "status": "verified",
+        "explanation": "Cost of revenue increased by $171.4 million, or 33%, for the year ended December 31, 2025 compared to the year ended December 31, 2024. This increase was primarily due to an increase of $149.8 million in third-party cloud infrastructure hosting and software costs and an increase of $18.2 million in personnel costs including allocated overhead costs as a result of increased headcount.",
+        "quotes": [
+          {
+            "text": "Cost of revenue increased by $171.4 million, or 33%, for the year ended December 31, 2025 compared to the year ended December 31, 2024.",
+            "page": 56,
+            "section": "Cost of Revenue and Gross Margin",
+            "role": "cause",
+            "verification": "verified"
+          },
+          {
+            "text": "This increase was primarily due to an increase of $149.8 million in third-party cloud infrastructure hosting and software costs and an increase of $18.2 million in personnel costs including allocated overhead costs as a result of increased headcount.",
+            "page": 56,
+            "section": "Cost of Revenue and Gross Margin",
+            "role": "cause",
+            "verification": "verified"
+          }
+        ],
+        "unexplainedPart": null,
+        "viaComponents": false,
+        "flags": []
+      },
+      {
+        "metric": "sales_marketing",
+        "label": "Sales and marketing",
+        "fromYear": 2024,
+        "toYear": 2025,
+        "prior": 756605000,
+        "current": 956423000,
+        "delta": 199818000,
+        "changePct": 0.26409817540196007,
+        "swing": null,
+        "status": "verified",
+        "explanation": "Sales and marketing expense increased by $199.8 million, or 26%, for the year ended December 31, 2025 compared to the year ended December 31, 2024. This increase was primarily due to an increase of $165.4 million in personnel costs including allocated overhead costs for our sales and marketing organization as a result of increased headcount and increased variable compensation for our sales personnel and an increase of $26.3 million in advertising, sales, marketing and promotional activities.",
+        "quotes": [
+          {
+            "text": "Sales and marketing expense increased by $199.8 million, or 26%, for the year ended December 31, 2025 compared to the year ended December 31, 2024.",
+            "page": 56,
+            "section": "Sales and Marketing",
+            "role": "cause",
+            "verification": "verified"
+          },
+          {
+            "text": "This increase was primarily due to an increase of $165.4 million in personnel costs including allocated overhead costs for our sales and marketing organization as a result of increased headcount and increased variable compensation for our sales personnel and an increase of $26.3 million in advertising, sales, marketing and promotional activities.",
+            "page": 56,
+            "section": "Sales and Marketing",
+            "role": "cause",
+            "verification": "verified"
+          }
+        ],
+        "unexplainedPart": null,
+        "viaComponents": false,
+        "flags": []
+      },
+      {
+        "metric": "operating_income",
+        "label": "Operating income",
+        "fromYear": 2024,
+        "toYear": 2025,
+        "prior": 54284000,
+        "current": -44373000,
+        "delta": -98657000,
+        "changePct": -1.817423181784688,
+        "swing": "profit to loss",
+        "status": "verified",
+        "explanation": "Operating income decreased from $54.284 million for the fiscal year ended December 31, 2024 to an operating loss of $44.373 million for the fiscal year ended December 31, 2025. This change was driven by an increase in total operating expenses to $2,784,574 thousand, offsetting a gross profit of $2,740,201 thousand.",
+        "quotes": [
+          {
+            "text": "Gross profit 2,740,201 2,168,744 1,718,451 Operating expenses: Research and development (1)(3) 1,548,451 1,152,703 962,447 Sales and marketing (1)(2)(3) 956,423 756,605 609,276 General and administrative (1)(3)(4) 279,700 205,152 180,192 Total operating expenses 2,784,574 2,114,460 1,751,915 Operating (loss) income (44,373) 54,284 (33,464)",
+            "page": 54,
+            "section": "Results of Operations",
+            "role": "context",
+            "verification": "verified"
+          },
+          {
+            "text": "Operating (loss) income (44,373) 54,284 (33,464)",
+            "page": 54,
+            "section": "Results of Operations",
+            "role": "cause",
+            "verification": "verified"
+          },
+          {
+            "text": "We have continued to make significant expenditures and investments, including in personnel-related costs, sales and marketing, infrastructure and operations, and have generated net income of $107.7 million, $183.7 million and $48.6 million for the fiscal years ended December 31, 2025, 2024 and 2023, respectively.",
+            "page": 50,
+            "section": "Overview",
+            "role": "context",
+            "verification": "verified-auto-cited"
+          }
+        ],
+        "unexplainedPart": null,
+        "viaComponents": false,
+        "flags": [
+          "Retried once by the verifier",
+          "Wording not found in the quotes: \"offsetting\", \"thousand\" - check against the report"
+        ],
+        "modelNote": "The cited text is mostly the results table. The report shows the figures but this answer largely restates them."
+      }
+    ],
+    "suggestions": [],
+    "notes": [
+      "6 movements were checked: 6 verified, 0 partial, 0 indirect, 0 unexplained. Net income and cash also moved but were outside the 6-movement cap."
+    ]
+  },
+  "benchmark": {
+    "sector": "Tech/SaaS",
+    "tier": "High",
+    "basis": "Tech/SaaS peers in the High revenue tier",
+    "peerCount": 5,
+    "peerNames": [
+      "Fortinet",
+      "Monolithic Power Systems",
+      "Tata Consultancy Services",
+      "Infosys",
+      "HCL Technologies"
+    ],
+    "adjacentPeers": [],
+    "sectorPeers": 12,
+    "availableSectors": [
+      "Tech/SaaS",
+      "E-commerce",
+      "Manufacturing",
+      "Healthcare/Pharma",
+      "Financial Services/Fintech",
+      "Consumer Goods & Food",
+      "Retail",
+      "Energy/Utilities",
+      "Media & Telecom",
+      "Transport & Logistics"
+    ],
+    "warnings": [],
+    "caveat": "Peers are matched on sector and revenue size only, not on business model. Treat the comparison as a rough guide.",
+    "message": null,
+    "metrics": [
+      {
+        "key": "growth",
+        "label": "Revenue growth",
+        "kind": "pct",
+        "company": 0.277,
+        "peerMedian": 0.06,
+        "peerMin": 0.046,
+        "peerMax": 0.264,
+        "n": 5,
+        "position": "above",
+        "rank": "1 of 6",
+        "reliability": "indicative",
+        "approx": false
+      },
+      {
+        "key": "gross_margin",
+        "label": "Gross margin",
+        "kind": "pct",
+        "company": 0.8,
+        "peerMedian": 0.403,
+        "peerMin": 0.295,
+        "peerMax": 0.805,
+        "n": 5,
+        "position": "within",
+        "rank": "2 of 6",
+        "reliability": "indicative",
+        "approx": false
+      },
+      {
+        "key": "operating_margin",
+        "label": "Operating margin",
+        "kind": "pct",
+        "company": -0.013,
+        "peerMedian": 0.25,
+        "peerMin": 0.172,
+        "peerMax": 0.305,
+        "n": 5,
+        "position": "below",
+        "rank": "6 of 6",
+        "reliability": "indicative",
+        "approx": false
+      },
+      {
+        "key": "net_margin",
+        "label": "Net margin",
+        "kind": "pct",
+        "company": 0.031,
+        "peerMedian": 0.184,
+        "peerMin": 0.128,
+        "peerMax": 0.273,
+        "n": 5,
+        "position": "below",
+        "rank": "6 of 6",
+        "reliability": "indicative",
+        "approx": false
+      },
+      {
+        "key": "roa",
+        "label": "Return on assets",
+        "kind": "pct",
+        "company": 0.016,
+        "peerMedian": 0.178,
+        "peerMin": 0.148,
+        "peerMax": 0.27,
+        "n": 5,
+        "position": "below",
+        "rank": "6 of 6",
+        "reliability": "indicative",
+        "approx": false
+      },
+      {
+        "key": "current_ratio",
+        "label": "Current ratio",
+        "kind": "x",
+        "company": 3.38,
+        "peerMedian": 2.22,
+        "peerMin": 1.17,
+        "peerMax": 5.91,
+        "n": 5,
+        "position": "within",
+        "rank": "2 of 6",
+        "reliability": "indicative",
+        "approx": false
+      },
+      {
+        "key": "liabilities_to_equity",
+        "label": "Liabilities / equity",
+        "kind": "x",
+        "company": 0.78,
+        "peerMedian": 0.67,
+        "peerMin": 0.19,
+        "peerMax": 7.39,
+        "n": 5,
+        "position": "within",
+        "rank": "2 of 6",
+        "reliability": "indicative",
+        "approx": false
+      },
+      {
+        "key": "altman_z2",
+        "label": "Altman Z''",
+        "kind": "x",
+        "company": 5.11,
+        "peerMedian": 8.21,
+        "peerMin": 1.87,
+        "peerMax": 11.63,
+        "n": 5,
+        "position": "within",
+        "rank": "5 of 6",
+        "reliability": "indicative",
+        "approx": false
+      }
+    ]
+  },
+  "forecast": {
+    "forYear": 2026,
+    "currency": "USD",
+    "withheldReason": null,
+    "rows": [
+      {
+        "key": "revenue",
+        "label": "Revenue",
+        "lastActual": 3427158000,
+        "forecast": 3903978863,
+        "changePct": 0.13913010809539567,
+        "low": 3376814349,
+        "high": 4395033675,
+        "skillVsLastYear": 0.06,
+        "derived": false,
+        "history": [
+          {
+            "year": 2023,
+            "value": 2128359000
+          },
+          {
+            "year": 2024,
+            "value": 2684275000
+          },
+          {
+            "year": 2025,
+            "value": 3427158000
+          }
+        ]
+      },
+      {
+        "key": "total_assets",
+        "label": "Total assets",
+        "lastActual": 6643844000,
+        "forecast": 7287701939,
+        "changePct": 0.09691045409856101,
+        "low": 6276948727,
+        "high": 8609706795,
+        "skillVsLastYear": 0.05,
+        "derived": false,
+        "history": [
+          {
+            "year": 2024,
+            "value": 5785339000
+          },
+          {
+            "year": 2025,
+            "value": 6643844000
+          }
+        ]
+      },
+      {
+        "key": "operating_income",
+        "label": "Operating income",
+        "lastActual": -44373000,
+        "forecast": -43049327,
+        "changePct": 0.029830595181754672,
+        "low": -479065925,
+        "high": 281415727,
+        "skillVsLastYear": 0.11,
+        "derived": false,
+        "history": [
+          {
+            "year": 2023,
+            "value": -33464000
+          },
+          {
+            "year": 2024,
+            "value": 54284000
+          },
+          {
+            "year": 2025,
+            "value": -44373000
+          }
+        ]
+      },
+      {
+        "key": "net_income",
+        "label": "Net income",
+        "lastActual": 107741000,
+        "forecast": 22148797,
+        "changePct": -0.7944255483056589,
+        "low": -373261629,
+        "high": 354242174,
+        "skillVsLastYear": 0.1,
+        "derived": false,
+        "history": [
+          {
+            "year": 2023,
+            "value": 48568000
+          },
+          {
+            "year": 2024,
+            "value": 183746000
+          },
+          {
+            "year": 2025,
+            "value": 107741000
+          }
+        ]
+      },
+      {
+        "key": "total_equity",
+        "label": "Total equity",
+        "lastActual": 3732206000,
+        "forecast": 4023164787,
+        "changePct": 0.07795893018766917,
+        "low": 3505714677,
+        "high": 4664730212,
+        "skillVsLastYear": 0.03,
+        "derived": false,
+        "history": [
+          {
+            "year": 2024,
+            "value": 2714363000
+          },
+          {
+            "year": 2025,
+            "value": 3732206000
+          }
+        ]
+      },
+      {
+        "key": "total_liabilities",
+        "label": "Total liabilities",
+        "lastActual": 2911638000,
+        "forecast": 3264537151,
+        "changePct": 0.1212029623874946,
+        "low": null,
+        "high": null,
+        "skillVsLastYear": null,
+        "derived": true,
+        "history": [
+          {
+            "year": 2024,
+            "value": 3070976000
+          },
+          {
+            "year": 2025,
+            "value": 2911638000
+          }
+        ],
+        "note": "Derived: forecast total assets minus forecast total equity. No range."
+      }
+    ],
+    "scorecard": [
+      {
+        "key": "revenue",
+        "label": "Revenue",
+        "n": 2851,
+        "beatsNaive": 0.06,
+        "directionRight": 0.65,
+        "rangeHolds": 0.86
+      },
+      {
+        "key": "total_assets",
+        "label": "Total assets",
+        "n": 4364,
+        "beatsNaive": 0.05,
+        "directionRight": 0.67,
+        "rangeHolds": 0.81
+      },
+      {
+        "key": "operating_income",
+        "label": "Operating income",
+        "n": 3100,
+        "beatsNaive": 0.11,
+        "directionRight": 0.6,
+        "rangeHolds": 0.82
+      },
+      {
+        "key": "net_income",
+        "label": "Net income",
+        "n": 4314,
+        "beatsNaive": 0.1,
+        "directionRight": 0.6,
+        "rangeHolds": 0.81
+      },
+      {
+        "key": "total_equity",
+        "label": "Total equity",
+        "n": 3848,
+        "beatsNaive": 0.03,
+        "directionRight": 0.69,
+        "rangeHolds": 0.8
+      }
+    ],
+    "trainedOn": 11945,
+    "methodNote": "A statistical projection learned from 11,945 past company-years (SEC filings, 2020-2025) with an XGBoost model. It was scored on a later year than it was trained on and compared with the simplest rule, 'next year equals this year'. 'Beats last year by 10%' means 10% smaller errors than that rule. The 80% range contained the real value about 80% of the time. This is an estimate, not advice, and not what the company has said. Fast-growing companies tend to be forecast closer to average growth."
+  }
+}

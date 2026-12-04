@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Design tokens. Every colour is an RGB triplet so `rgb(var(--x) / a)` works.
+   To retune the look, edit this block only.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: 7 11 20;            /* #070B14 case-file black */
+  --surface: 14 20 36;      /* #0E1424 */
+  --surface2: 20 28 48;     /* #141C30 */
+  --line: 32 42 68;         /* #202A44 */
+  --line-strong: 58 72 108; /* #3A486C */
+  --ink: 232 236 245;       /* #E8ECF5 */
+  --ink2: 158 170 196;      /* #9EAAC4 */
+  --ink3: 128 140 168;      /* #808CA8, 5.4:1 on surface */
+  --accent: 50 96 240;      /* #3260F0, white text on it is 5.2:1 (AA) */
+  --accent-ink: 142 169 255;/* #8EA9FF, accent used as text on dark */
+  --mint: 61 220 151;       /* verified / passed */
+  --amber: 242 166 90;      /* needs a look */
+  --rose: 255 120 140;      /* failed */
+  --partial: 224 236 120;   /* #E0EC78 lime-yellow: partly explained */
+
+  /* Z'' zones: kept as tokens so they are easy to tune. Pastels read as accents on the dark base. */
+  --zone-safe: 198 243 107;      /* #C6F36B */
+  --zone-grey: 255 241 184;      /* #FFF1B8 */
+  --zone-distress: 245 163 160;  /* #F5A3A0 */
+  --zone-unknown: 243 239 230;   /* #F3EFE6 */
+  --zone: var(--accent-ink);
+}
+[data-zone='safe'] { --zone: var(--zone-safe); }
+[data-zone='grey'] { --zone: var(--zone-grey); }
+[data-zone='distress'] { --zone: var(--zone-distress); }
+[data-zone='unknown'] { --zone: var(--zone-unknown); }
+
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 { font-family: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.01em; }
+/* every figure uses tabular numbers so columns line up */
+.num, table, [data-num] { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+/* big single figures in the display face stay proportional: Space Grotesk's tabular 1 grows a foot */
+.font-display.num { font-variant-numeric: normal; font-feature-settings: normal; }
+::selection { background: rgb(var(--accent) / 0.45); }
+
+:focus-visible { outline: 2px solid rgb(var(--accent-ink)); outline-offset: 3px; border-radius: 6px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* ------------------------------------------------------------------ components */
+@layer components {
+  .page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-2xl border border-line bg-surface; }
+  .card-pad { @apply p-4 sm:p-6; }
+  .label { @apply font-mono text-[11px] uppercase tracking-[0.12em] text-ink3; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.12em] text-mint; }
+  .prose-body { @apply max-w-prose70 text-left text-ink2; }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[15px] font-semibold transition-colors;
+  }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-accent/85 active:bg-accent/75; }
+  .btn-ghost { @apply btn border border-line-strong text-ink hover:bg-surface2; }
+  .btn-quiet { @apply inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-ink2 hover:bg-surface2 hover:text-ink; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line-strong px-2.5 py-1 text-[13px] leading-none text-ink2; }
+  .sr-only-table { position: absolute; left: 0; display: block; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* the page-wide zone wash behind the report header: the only place the zone floods a surface */
+.zone-band {
+  background:
+    linear-gradient(180deg, rgb(var(--zone) / 0.16) 0%, rgb(var(--zone) / 0.05) 70%, transparent 100%),
+    rgb(var(--bg));
+  border-bottom: 1px solid rgb(var(--zone) / 0.35);
+}
+.zone-text { color: rgb(var(--zone)); }
+.zone-header { border-bottom-color: rgb(var(--zone) / 0.4); }
+
+/* skeleton shimmer */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, rgb(var(--surface2)) 25%, rgb(var(--line)) 50%, rgb(var(--surface2)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 8px;
+}
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.dash-spin { stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .skeleton { background: rgb(var(--surface2)); }
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "demo-datadog",
+    "file": "datadog.json",
+    "company": "Datadog, Inc.",
+    "sector": "Tech/SaaS",
+    "zone": "safe",
+    "zScore": 5.11,
+    "sample": true
+  },
+  {
+    "id": "demo-missing",
+    "file": "datadog-missing.json",
+    "company": "Datadog, Inc. (fixture: missing field)",
+    "sector": "Tech/SaaS",
+    "zone": null,
+    "zScore": null,
+    "sample": true,
+    "hidden": true
+  },
+  {
+    "id": "demo-statuses",
+    "file": "datadog-statuses.json",
+    "company": "Datadog, Inc. (fixture: every status)",
+    "sector": "Tech/SaaS",
+    "zone": "safe",
+    "zScore": 5.11,
+    "sample": true,
+    "hidden": true
+  }
+]

@@ -1,0 +1,33 @@
+# Environments & secrets
+.env
+**/.env
+*.key
+
+# Python virtualenvs & caches
+.venv/
+venv/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+
+# Node / Frontend build artifacts
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Runtime job data, OCR caches, and evaluation outputs
+frontend/forte-backend/forte_data/
+**/*.ocr-*.pdf
+scorecard_out/
+
+# Local demo PDFs, archives, installers, and starter kits
+Demo Files/
+forte_frontend_kit/
+Frontend.txt
+PROMPT.md
+*.zip
+*.msi
+
+# OS & Office temp files
+.DS_Store
+~$*
