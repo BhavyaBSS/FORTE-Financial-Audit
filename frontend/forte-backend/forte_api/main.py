@@ -26,6 +26,18 @@ FRONTEND_DIR = BACKEND_ROOT.parent / "forte-frontend"
 DATA = Path(os.environ.get("FORTE_DATA_DIR", str(BACKEND_ROOT / "forte_data")))
 MAX_MB = int(os.environ.get("FORTE_MAX_UPLOAD_MB", "60"))
 ACCESS_CODE = os.environ.get("FORTE_ACCESS_CODE", "")
+
+
+def _resolve_demo_dir() -> Path | None:
+    if os.environ.get("FORTE_DEMO_DIR"):
+        return Path(os.environ["FORTE_DEMO_DIR"])
+    for candidate in (FRONTEND_DIR / "public" / "demo", FRONTEND_DIR / "dist" / "demo"):
+        if (candidate / "index.json").exists():
+            return candidate
+    return None
+
+
+DEMO_DIR = _resolve_demo_dir()
 STAGE_INDEX = {"finding_pages": 1, "reading_tables": 2, "validating_scoring": 3, "reading_commentary": 4, "done": 4, "error": 0}
 
 app = FastAPI(title="FORTE API")
@@ -115,9 +127,30 @@ def config() -> dict:
     return {"maxUploadMb": MAX_MB, "accessCodeRequired": bool(ACCESS_CODE)}
 
 
+def _demo_list() -> list[dict]:
+    if not DEMO_DIR:
+        return []
+    idx = DEMO_DIR / "index.json"
+    if not idx.exists():
+        return []
+    return json.loads(idx.read_text(encoding="utf-8"))
+
+
+def _demo_report(jid: str) -> dict | None:
+    if not DEMO_DIR:
+        return None
+    entry = next((d for d in _demo_list() if d.get("id") == jid), None)
+    if not entry or not entry.get("file"):
+        return None
+    f = DEMO_DIR / entry["file"]
+    if not f.exists():
+        return None
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
 @app.get("/api/demos")
 def demos() -> list:
-    return []  # real mode never lists saved sample reports
+    return [d for d in _demo_list() if not d.get("hidden")]
 
 
 @app.post("/api/jobs")
@@ -149,6 +182,17 @@ async def create_job(file: UploadFile = File(...), access_code: str = Form("")) 
 
 @app.get("/api/jobs/{jid}")
 def job_status(jid: str) -> dict:
+    if _demo_report(jid) is not None:
+        return {
+            "jobId": jid,
+            "state": "ready",
+            "stage": "done",
+            "stageIndex": 4,
+            "message": "Done.",
+            "elapsedSeconds": 0,
+            "extractionReady": True,
+            "ragStatus": "ready",
+        }
     j = _job(jid)
     now = time.time()
     ahead = sum(1 for o in JOBS.values() if o["state"] == "queued" and o["created"] < j["created"]) + sum(
@@ -196,6 +240,9 @@ def _pages(job: dict) -> list[int]:
 
 @app.get("/api/jobs/{jid}/report")
 def get_report(jid: str) -> dict:
+    demo = _demo_report(jid)
+    if demo is not None:
+        return demo
     j = _ready(jid)
     return adapter.report(j["result"], jid, j["name"], _pages(j))
 
@@ -209,6 +256,9 @@ class Manual(BaseModel):
 
 @app.post("/api/jobs/{jid}/manual")
 def manual(jid: str, body: Manual) -> dict:
+    demo = _demo_report(jid)
+    if demo is not None:
+        return {"checks": demo["checks"], "zscore": demo["zscore"], "missingFields": []}
     j = _ready(jid)
     meta = j["result"].get("meta") or {}
     fy = adapter._fiscal_year(j["result"])
@@ -231,6 +281,42 @@ def manual(jid: str, body: Manual) -> dict:
 
 @app.get("/api/jobs/{jid}/benchmark")
 def get_benchmark(jid: str, sector: str | None = None, tier: str | None = None) -> dict:
+    demo = _demo_report(jid)
+    if demo is not None:
+        b = demo.get("benchmark") or {}
+        if not b:
+            return {
+                "sector": demo["company"]["sector"],
+                "tier": demo["company"]["tier"],
+                "basis": "",
+                "peerCount": 0,
+                "peerNames": [],
+                "adjacentPeers": [],
+                "sectorPeers": 0,
+                "availableSectors": [],
+                "warnings": [],
+                "caveat": None,
+                "metrics": [],
+                "message": "No benchmark is available for this demo report.",
+            }
+        s = sector or b.get("sector")
+        t = tier or b.get("tier")
+        if s == b.get("sector") and t == b.get("tier"):
+            return b
+        return {
+            **b,
+            "sector": s,
+            "tier": t,
+            "basis": "",
+            "peerCount": 0,
+            "peerNames": [],
+            "adjacentPeers": [],
+            "sectorPeers": 0,
+            "metrics": [],
+            "caveat": None,
+            "message": "Demo report only includes precomputed peers for its own sector and tier. Upload a PDF to compare across other sectors or tiers.",
+        }
+
     j = _ready(jid)
     if tier not in (None, "Low", "Mid", "High"):
         raise HTTPException(422, "tier must be Low, Mid or High.")
@@ -242,6 +328,17 @@ def get_benchmark(jid: str, sector: str | None = None, tier: str | None = None) 
 
 @app.get("/api/jobs/{jid}/forecast")
 def get_forecast(jid: str) -> dict:
+    demo = _demo_report(jid)
+    if demo is not None:
+        return demo.get("forecast") or {
+            "forYear": 0,
+            "currency": demo["company"]["currency"],
+            "withheldReason": "No forecast is available for this demo report.",
+            "rows": [],
+            "scorecard": [],
+            "trainedOn": 0,
+            "methodNote": "",
+        }
     j = _ready(jid)
     try:
         return pipeline.forecast(j["result"])
@@ -251,6 +348,8 @@ def get_forecast(jid: str) -> dict:
 
 @app.post("/api/jobs/{jid}/rag/retry")
 def rag_retry(jid: str) -> dict:
+    if _demo_report(jid) is not None:
+        return {"ok": True}
     j = _ready(jid)
     try:
         with LOCK:
@@ -267,6 +366,12 @@ def rag_retry(jid: str) -> dict:
 
 @app.get("/api/jobs/{jid}/page/{n}.png")
 def page_png(jid: str, n: int) -> Response:
+    if _demo_report(jid) is not None and DEMO_DIR:
+        for p in (DEMO_DIR / "pages" / "datadog" / f"p{n}.png", DEMO_DIR / "pages" / jid / f"p{n}.png"):
+            if p.exists():
+                return FileResponse(p, media_type="image/png")
+        raise HTTPException(404, "Page image unavailable in demo.")
+
     j = _job(jid)
     out = j["dir"] / "pages" / f"p{n}.png"
     if not out.exists():
