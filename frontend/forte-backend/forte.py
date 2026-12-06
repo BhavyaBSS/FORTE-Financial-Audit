@@ -2133,25 +2133,29 @@ class Embedder:
             self.is_bge = False
 
     def _embed_gemini(self, texts, task_type):
+        import time
         from google.genai import types
         vecs = []
-        for i in range(0, len(texts), 100):
-            batch = texts[i:i + 100]
-            try:
-                resp = self.client.models.embed_content(
-                    model=self.name,
-                    contents=batch,
-                    config=types.EmbedContentConfig(task_type=task_type),
-                )
-            except Exception as e:
-                if "not found" in str(e).lower() and self.name != "text-embedding-004":
-                    self.name = "text-embedding-004"
+        for i in range(0, len(texts), 90):
+            batch = texts[i:i + 90]
+            for attempt in range(3):
+                try:
                     resp = self.client.models.embed_content(
                         model=self.name,
                         contents=batch,
                         config=types.EmbedContentConfig(task_type=task_type),
                     )
-                else:
+                    break
+                except Exception as e:
+                    msg = str(e)
+                    if "not found" in msg.lower() and self.name != "text-embedding-004":
+                        self.name = "text-embedding-004"
+                        continue
+                    if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) and attempt < 2:
+                        m = re.search(r"retry in (\d+(?:\.\d+)?)s|retryDelay['\"]?:\s*['\"](\d+(?:\.\d+)?)s", msg, re.I)
+                        delay = float(m.group(1) or m.group(2)) + 2.0 if m else 61.0
+                        time.sleep(max(5.0, min(delay, 70.0)))
+                        continue
                     raise
             vecs.extend(e.values for e in resp.embeddings)
         arr = np.asarray(vecs, dtype="float32")

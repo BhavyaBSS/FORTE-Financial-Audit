@@ -185,3 +185,42 @@ def test_rag_index_falls_back_to_bm25_on_429_quota_error():
     assert "quota exceeded" in rag.embed_error.lower()
     hits = rag.search("why did revenue grow", k=1)
     assert len(hits) == 1 and hits[0][0].text.startswith("Revenue grew")
+
+
+def test_embedder_retries_on_429_and_succeeds(monkeypatch):
+    import builtins
+    import time
+    import types as py_types
+    import forte
+
+    real_import = builtins.__import__
+
+    def fake_import(name, *args, **kwargs):
+        if name == "sentence_transformers":
+            raise ModuleNotFoundError("No module named 'sentence_transformers'")
+        return real_import(name, *args, **kwargs)
+
+    calls = {"n": 0}
+    sleeps = []
+
+    class FakeModels:
+        def embed_content(self, *, model, contents, config=None):
+            calls["n"] += 1
+            if calls["n"] == 2:
+                raise RuntimeError("429 RESOURCE_EXHAUSTED: Please retry in 12.5s.")
+            return py_types.SimpleNamespace(embeddings=[py_types.SimpleNamespace(values=[1.0, 0.0]) for _ in contents])
+
+    class FakeClient:
+        def __init__(self, api_key):
+            self.models = FakeModels()
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+    monkeypatch.setattr(time, "sleep", lambda s: sleeps.append(s))
+    from google import genai
+    monkeypatch.setattr(genai, "Client", FakeClient)
+
+    emb = forte.Embedder()
+    vecs = emb.encode_docs([f"chunk {i}" for i in range(95)])
+    assert vecs.shape == (95, 2)
+    assert calls["n"] == 3 and sleeps == [14.5]
