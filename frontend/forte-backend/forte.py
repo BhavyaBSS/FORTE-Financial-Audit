@@ -2241,10 +2241,16 @@ class RagIndex:
     def __init__(self, chunks, embedder):
         if not chunks: raise ValueError("No text chunks were produced from this PDF.")
         self.chunks, self.embedder = chunks, embedder
+        self.embed_error = None
         if embedder is not None:
-            vecs = embedder.encode_docs([f"{c.section}. {c.text}" for c in chunks])
-            self.index = faiss.IndexFlatIP(vecs.shape[1]) if faiss is not None else _NumpyIndexFlatIP(vecs.shape[1])
-            self.index.add(vecs)
+            try:
+                vecs = embedder.encode_docs([f"{c.section}. {c.text}" for c in chunks])
+                self.index = faiss.IndexFlatIP(vecs.shape[1]) if faiss is not None else _NumpyIndexFlatIP(vecs.shape[1])
+                self.index.add(vecs)
+            except Exception as e:
+                self.embed_error = "Gemini embedding quota exceeded (free tier 100 req/min)" if "RESOURCE_EXHAUSTED" in str(e) or "429" in str(e) else str(e)
+                self.index = None
+                self.embedder = None
         else:
             self.index = None
         self._title_toks = [label_tokens(c.section) for c in chunks]
@@ -2309,10 +2315,13 @@ class RagIndex:
         cand_ids = [i for i in range(len(self.chunks)) if restrict is None or i in restrict]
         for q in queries:
             if self.index is not None and self.embedder is not None:
-                v = np.asarray(self.embedder.encode_query(q), dtype="float32").reshape(1, -1)
-                D, I = self.index.search(v, len(self.chunks))
-                for d, i in zip(D[0], I[0]):
-                    if i >= 0: dense[int(i)] = max(dense.get(int(i), -9.0), float(d))
+                try:
+                    v = np.asarray(self.embedder.encode_query(q), dtype="float32").reshape(1, -1)
+                    D, I = self.index.search(v, len(self.chunks))
+                    for d, i in zip(D[0], I[0]):
+                        if i >= 0: dense[int(i)] = max(dense.get(int(i), -9.0), float(d))
+                except Exception:
+                    pass
             q_terms = _rag_bm25_tokens(q)
             raw = [(i, self._bm25(q_terms, i)) for i in cand_ids]
             mx = max((val for _, val in raw), default=0.0)
@@ -2323,7 +2332,7 @@ class RagIndex:
         lt = label_tokens(label) if label else None; scored = []
         for i in cand_ids:
             c = self.chunks[i]
-            if self.index is not None:
+            if self.index is not None and dense:
                 d = dense.get(i, -1.0); d01 = max(0.0, min(1.0, (d + 1.0) / 2.0))
                 sc = CFG.get("rag_dense_weight", .72) * d01 + CFG.get("rag_bm25_weight", .28) * bm.get(i, 0.0) + ww * wn.get(i, 0.0)
             else:
@@ -4026,6 +4035,8 @@ def run_forte(pdf_path, llm_fn=None, embedder=None, out_dir=".", force_pages=Non
                 ex["warnings"].append(f"Dense embeddings unavailable ({e}); using keyword retrieval (BM25).")
                 embedder = None
         rag = RagIndex(chunks, embedder)
+        if rag.embed_error:
+            ex["warnings"].append(f"Dense embeddings unavailable ({rag.embed_error}); using keyword retrieval (BM25).")
         _sp = [p + 1 for v in ex["pages"].values() for p in v]
         if _sp: rag.set_narrative(min(_sp))
         moves = detect_movements(ex["fin"], prov=ex["prov"])

@@ -170,3 +170,18 @@ def test_embedder_falls_back_to_gemini_when_sentence_transformers_missing(monkey
     assert docs.shape == (2, 2) and np.allclose(np.linalg.norm(docs, axis=1), 1.0)
     q = emb.encode_query("why did revenue grow?")
     assert q.shape == (2,) and np.isclose(np.linalg.norm(q), 1.0)
+
+
+def test_rag_index_falls_back_to_bm25_on_429_quota_error():
+    import forte
+
+    class QuotaEmbedder:
+        def encode_docs(self, texts):
+            raise RuntimeError("429 RESOURCE_EXHAUSTED: Embed content requests per minute limit exceeded")
+
+    chunks = [forte.Chunk(0, "Revenue grew 20% due to cloud expansion.", "MD&A", "mdna", 1, 1)]
+    rag = forte.RagIndex(chunks, QuotaEmbedder())
+    assert rag.index is None
+    assert "quota exceeded" in rag.embed_error.lower()
+    hits = rag.search("why did revenue grow", k=1)
+    assert len(hits) == 1 and hits[0][0].text.startswith("Revenue grew")
