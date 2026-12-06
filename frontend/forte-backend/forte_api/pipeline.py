@@ -52,6 +52,7 @@ def _get_embedder():
     global _EMBEDDER, _EMBEDDER_TRIED
     if not _EMBEDDER_TRIED:
         _EMBEDDER_TRIED = True
+        _load_dotenv()
         try:
             _EMBEDDER = _forte().Embedder()
         except Exception:

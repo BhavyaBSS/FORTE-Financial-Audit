@@ -48,6 +48,7 @@ CFG = dict(
     min_numeric_tokens=20,           # a statement page must be number-dense (filters TOC pages)
     balance_tol=0.005,               # 0.5% tolerance for accounting-identity checks
     embed_model="BAAI/bge-small-en-v1.5",
+    gemini_embed_model="gemini-embedding-001",
     chunk_max_chars=1500,
     chunk_min_chars=200,
     top_k=6,                         # passages sent to the LLM per movement
@@ -2112,13 +2113,65 @@ def build_chunks(pdf_path, max_chars=None, min_chars=None, ocr_pages=None):
 
 
 class Embedder:
+    """Dense text embedder using local SentenceTransformer, or Gemini Embeddings API on low-RAM hosts."""
     def __init__(self, model_name=None):
-        from sentence_transformers import SentenceTransformer
-        self.name = model_name or CFG["embed_model"]; self.model = SentenceTransformer(self.name); self.is_bge = "bge" in self.name.lower()
+        try:
+            from sentence_transformers import SentenceTransformer
+            self.backend = "sentence_transformers"
+            self.name = model_name or CFG["embed_model"]
+            self.model = SentenceTransformer(self.name)
+            self.is_bge = "bge" in self.name.lower()
+            return
+        except ModuleNotFoundError as st_err:
+            api_key = os.environ.get("GEMINI_API_KEY")
+            if not api_key:
+                raise st_err
+            from google import genai
+            self.backend = "gemini"
+            self.name = model_name or os.environ.get("FORTE_EMBED_MODEL") or CFG.get("gemini_embed_model", "gemini-embedding-001")
+            self.client = genai.Client(api_key=api_key)
+            self.is_bge = False
+
+    def _embed_gemini(self, texts, task_type):
+        from google.genai import types
+        vecs = []
+        for i in range(0, len(texts), 100):
+            batch = texts[i:i + 100]
+            try:
+                resp = self.client.models.embed_content(
+                    model=self.name,
+                    contents=batch,
+                    config=types.EmbedContentConfig(task_type=task_type),
+                )
+            except Exception as e:
+                if "not found" in str(e).lower() and self.name != "text-embedding-004":
+                    self.name = "text-embedding-004"
+                    resp = self.client.models.embed_content(
+                        model=self.name,
+                        contents=batch,
+                        config=types.EmbedContentConfig(task_type=task_type),
+                    )
+                else:
+                    raise
+            vecs.extend(e.values for e in resp.embeddings)
+        arr = np.asarray(vecs, dtype="float32")
+        if arr.ndim == 2 and len(arr):
+            norms = np.linalg.norm(arr, axis=1, keepdims=True)
+            arr = arr / np.where(norms > 0, norms, 1.0)
+        return arr
+
     def encode_docs(self, texts):
+        if not texts:
+            return np.zeros((0, 0), dtype="float32")
+        if self.backend == "gemini":
+            return self._embed_gemini(list(texts), "RETRIEVAL_DOCUMENT")
         return np.asarray(self.model.encode(texts, normalize_embeddings=True, batch_size=32, show_progress_bar=False), dtype="float32")
+
     def encode_query(self, q):
-        if self.is_bge: q = "Represent this sentence for searching relevant passages: " + q
+        if self.backend == "gemini":
+            return self._embed_gemini([q], "RETRIEVAL_QUERY")[0]
+        if self.is_bge:
+            q = "Represent this sentence for searching relevant passages: " + q
         return self.encode_docs([q])[0]
 
 

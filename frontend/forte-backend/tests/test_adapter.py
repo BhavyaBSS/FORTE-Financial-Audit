@@ -133,3 +133,40 @@ def test_real_forte_result_shape_and_pipeline_benchmark_forecast():
     assert bm["peerCount"] > 0 and len(bm["metrics"]) >= 6
     fc = pipeline.forecast(real_like)
     assert fc["withheldReason"] is None and fc["forYear"] == 2026 and len(fc["rows"]) == 6 and len(fc["scorecard"]) == 5
+
+
+def test_embedder_falls_back_to_gemini_when_sentence_transformers_missing(monkeypatch):
+    import builtins
+    import sys
+    import types as py_types
+    import numpy as np
+    import forte
+
+    real_import = builtins.__import__
+
+    def fake_import(name, *args, **kwargs):
+        if name == "sentence_transformers":
+            raise ModuleNotFoundError("No module named 'sentence_transformers'")
+        return real_import(name, *args, **kwargs)
+
+    class FakeModels:
+        def embed_content(self, *, model, contents, config=None):
+            embs = [py_types.SimpleNamespace(values=[3.0, 4.0]) for _ in contents]
+            return py_types.SimpleNamespace(embeddings=embs)
+
+    class FakeClient:
+        def __init__(self, api_key):
+            self.api_key = api_key
+            self.models = FakeModels()
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+    from google import genai
+    monkeypatch.setattr(genai, "Client", FakeClient)
+
+    emb = forte.Embedder()
+    assert emb.backend == "gemini"
+    docs = emb.encode_docs(["revenue grew", "debt fell"])
+    assert docs.shape == (2, 2) and np.allclose(np.linalg.norm(docs, axis=1), 1.0)
+    q = emb.encode_query("why did revenue grow?")
+    assert q.shape == (2,) and np.isclose(np.linalg.norm(q), 1.0)
