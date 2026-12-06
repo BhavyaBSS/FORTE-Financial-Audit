@@ -608,7 +608,8 @@ FIELDS = {
                        "selling general administrative", "selling informational and administrative",
                        "selling informational and administrative expenses",
                        "selling and administrative", "selling and administrative expenses",
-                       "sales and administrative", "sales and administration", "selling and administration"]),
+                       "sales and administrative", "sales and administration", "selling and administration",
+                       "sales general and administrative", "sales general and administrative expenses", "sales general administrative"]),
     "operating_income": ("income", ["operating income", "income from operations", "operating profit",
                                     "operating loss", "loss from operations", "profit from operations",
                                     "earnings from operations", "income loss from operations",
@@ -2665,7 +2666,7 @@ def _verify_quotes(data,hits):
     return verified,failed
 
 _CORE_NAMES = {"revenue":("revenue","revenues","sales"),"sales_marketing":("marketing","advertising","selling"),"general_admin":("administrative","administration","general and administrative"),
-               "research_development":("research and development","research","development"),"cogs":("cost of revenue","cost of sales","cost of goods"),"sga":("selling","administrative","general and administrative")}
+               "research_development":("research and development","research","development","r&d","r & d"),"cogs":("cost of revenue","cost of sales","cost of goods"),"sga":("selling","administrative","general and administrative")}
 
 def _support_level(m,quotes,explanation=""):
     text=_norm_text(" ".join(q["quote"] for q in quotes)); label=_norm_text(m["label"]); field=m["field"]
@@ -3917,7 +3918,7 @@ def benchmark(result, dataset_path, show=True, core_only=False, sector=None):
                f"Call benchmark(result, dataset, sector='{cl.get('sector')}') (or the other one) to go ahead. Nothing was compared.")
         if show: print(msg)
         return dict(peers=0, message=msg, needs_sector_confirmation=True)
-    if row.get("Sector") is None or row.get("Tier") is None or df is None:
+    if row.get("Sector") is None or df is None:
         why = ("no comparable peer group: this report looks like '" + str(cl.get("industry")) + "', an industry the peer workbook does not cover") if cl.get("sector") == "Other" and cl.get("industry") else ("; ".join(cl.get("notes") or []) or "sector or tier missing")
         msg = "No benchmark peers: " + why + ". The company's own ratios are still shown above; nothing is compared with unrelated companies."
         if show: print(msg)
@@ -3926,8 +3927,11 @@ def benchmark(result, dataset_path, show=True, core_only=False, sector=None):
     me = _bm_name(row.get("Company Name") or cl.get("company_name"))
     pool = df[(df["Sector"] == row["Sector"]) & (df["Company"].map(_bm_name) != me)]
     if core_only and "Peer fit" in pool: pool = pool[pool["Peer fit"] == "Core"]
-    same_tier = pool[pool["Tier"] == row["Tier"]]
-    group, basis = (same_tier, f"{row['Sector']} peers in the {row['Tier']} revenue tier") if len(same_tier) >= 3 else (pool, f"all {row['Sector']} peers (only {len(same_tier)} in the {row['Tier']} tier)")
+    if row.get("Tier") is None:      # no revenue tier (e.g. a pre-revenue company): compare with the whole chosen sector instead of giving up
+        same_tier = pool.iloc[0:0]; group, basis = pool, f"all {row['Sector']} peers (this company's revenue tier is unknown)"
+    else:
+        same_tier = pool[pool["Tier"] == row["Tier"]]
+        group, basis = (same_tier, f"{row['Sector']} peers in the {row['Tier']} revenue tier") if len(same_tier) >= 3 else (pool, f"all {row['Sector']} peers (only {len(same_tier)} in the {row['Tier']} tier)")
     out = dict(sector=row["Sector"], tier=row["Tier"], peers=len(group), peer_names=group["Company"].tolist(), sector_peers=len(pool), basis=basis, metrics={}, schema="v2",
                adjacent_peers=group.loc[group["Peer fit"] == "Adjacent", "Company"].tolist() if "Peer fit" in group else [], warnings=[])
     if len(group) < 5: out["warnings"].append(f"only {len(group)} peers stand behind this comparison - treat it as a rough guide")

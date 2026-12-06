@@ -590,7 +590,7 @@ def benchmark(b: dict, sectors: list[str]) -> dict:
         "availableSectors": sectors,
         "warnings": [str(w) for w in (b.get("warnings") or [])],
         "caveat": caveat,
-        "message": None if metrics else (b.get("message") or "There are not enough peers in this sector and tier for a comparison."),
+        "message": None if metrics else (b.get("message") or ("Peers were found, but none of this company's ratios could be compared (for example, no revenue or margins were extracted)." if n > 0 else "There are not enough peers in this sector and tier for a comparison.")),
         "metrics": metrics,
     }
 
