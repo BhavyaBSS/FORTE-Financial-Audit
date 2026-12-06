@@ -25,4 +25,4 @@ COPY --from=web /web/dist /app/frontend/forte-frontend/dist
 
 WORKDIR /app/frontend/forte-backend
 EXPOSE 7860
-CMD ["uvicorn", "forte_api.main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn forte_api.main:app --host 0.0.0.0 --port ${PORT:-7860}"]
